@@ -1,20 +1,44 @@
-export type ComplaintStatus = 'Pending' | 'In Progress' | 'Resolved';
-export type ComplaintCategory = 'Garbage' | 'Road' | 'Water' | 'Sanitation' | 'Other';
+export type ComplaintStatus = 'Pending' | 'In Progress' | 'Resolved' | 'Duplicate';
+export type ComplaintCategory = 'Water' | 'Roads' | 'Sanitation' | 'Other';
 export type ComplaintSeverity = 'Low' | 'Medium' | 'High';
 export type Department = 'Sanitation' | 'Roads' | 'Water' | 'Unassigned';
+export type AdminRole = 'admin_road' | 'admin_water' | 'admin_garbage';
+export type Priority = 'Low' | 'Medium' | 'High' | 'Critical';
+
+export type AIAnalysis = {
+  category: string;
+  severity: string;
+  issueType: string;
+  depth: number;
+  confidence?: number;
+};
 
 export type Complaint = {
   id: string;
-  title: string;
-  description: string;
-  category: ComplaintCategory;
-  location: string; // Ward/Area
-  severity: ComplaintSeverity;
+  _id?: string;
+  title?: string;
+  description?: string;
+  userDescription?: string;
+  userSelectedCategory: ComplaintCategory;
+  imageUrl?: string;
+  location?: {
+    lat: number;
+    lng: number;
+  };
+  severity?: ComplaintSeverity;
   status: ComplaintStatus;
-  assignedTo: Department;
-  reportedAt: Date;
+  aiAnalysis: AIAnalysis;
+  reportedAt?: Date;
+  createdAt: Date;
   resolvedAt?: Date;
-  slaDays: number; // SLA in days
+  slaDays?: number;
+  // Admin response fields
+  adminActions?: string;
+  adminDuration?: string;
+  adminDescription?: string;
+  respondedAt?: Date;
+  priority?: Priority;
+  resolutionDeadline?: Date;
 };
 
 
@@ -26,4 +50,11 @@ export type User = {
   email: string;
   role: UserRole;
   department?: Department;
+};
+
+export type AdminUser = {
+  id: string;
+  email: string;
+  role: AdminRole;
+  name: string;
 };
